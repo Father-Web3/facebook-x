@@ -26,7 +26,7 @@ Downloads, private stories, Reels speed, confirmations and Clean Links come back
 ## Install with Feather
 
 1. Get your own copy of **Facebook 588.1.0** as a decrypted IPA. Facebook X is made for this exact version.
-2. Download **FacebookX-2.0.1.zip** from [Releases](https://github.com/Father-Web3/facebook-x/releases/latest) and unzip it.
+2. Download **FacebookX-2.0.1.zip** from [Releases](https://github.com/Father-Web3/facebook-x/releases/latest) or [fatherlab.dev](https://fatherlab.dev/downloads/FacebookX-2.0.1.zip) and unzip it.
 3. In **Feather**, import the IPA, add **FacebookX.dylib** as a tweak, then sign and install.
 4. Open Facebook and **press and hold the Menu tab** (your profile picture) at the bottom right to open Facebook X settings.
 
