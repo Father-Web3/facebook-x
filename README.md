@@ -69,6 +69,10 @@ command each to your IPA and copies every other file byte for byte.
 - **Links:** `fb://facewebmodal/f?href=` links from Messenger X, and Meta's signed links, open at the post instead of on Home.
 - **Safe mode:** two crashes in a row while open turn off the feed, Meta AI and link changes.
 
+## Contact
+
+Questions, bug reports or ideas: [owner@fatherlab.dev](mailto:owner@fatherlab.dev). You can also open an [issue](https://github.com/Father-Web3/facebook-x/issues).
+
 ## License
 
 Copyright (C) 2026 Father Lab. Facebook X is free software under the
