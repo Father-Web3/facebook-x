@@ -1,0 +1,24 @@
+{
+  "base": "Facebook-588.1.0-decrypted.ipa",
+  "output": "Facebook-X-v588.1.0-2.0.1.ipa",
+  "app": "Facebook.app",
+  "display_name": "Facebook X",
+  "libraries": [
+    {
+      "file": "facebookx/.theos/obj/FacebookX.dylib",
+      "into": "Frameworks/FacebookX.dylib",
+      "binary": "Facebook",
+      "load": "@rpath/FacebookX.dylib"
+    },
+    {
+      "file": "facebookx-notify/.theos/obj/FacebookXNotify.dylib",
+      "into": "PlugIns/NotificationServiceExtension.appex/FacebookXNotify.dylib",
+      "binary": "PlugIns/NotificationServiceExtension.appex/NotificationServiceExtension",
+      "load": "@executable_path/FacebookXNotify.dylib"
+    }
+  ],
+  "info": {
+    "UIFileSharingEnabled": true,
+    "LSSupportsOpeningDocumentsInPlace": true
+  }
+}
