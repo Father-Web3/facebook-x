@@ -5,7 +5,7 @@ ARCHS = arm64
 include $(THEOS)/makefiles/common.mk
 
 LIBRARY_NAME = FacebookX
-FacebookX_FILES = FBXTweak.m FBXFeed.m FBXMetaAI.m FBXLinks.m FBXNotifications.m \
+FacebookX_FILES = FBXTweak.m FBXFeed.m FBXReels.m FBXStories.m FBXMetaAI.m FBXLinks.m FBXNotifications.m \
 	../shared/FLHook.m ../shared/FLLog.m ../shared/FLRebind.c ../shared/FLSideload.m ../shared/FLSettings.m
 FacebookX_CFLAGS = -fobjc-arc -I../shared -Wall -Wextra -Wno-unused-parameter -Werror
 FacebookX_FRAMEWORKS = Foundation UIKit Security UserNotifications

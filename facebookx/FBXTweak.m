@@ -87,12 +87,14 @@ static NSString *FBXDiagnostics(void) {
      FLDeviceDescription(), [formatter stringFromDate:[NSDate date]]];
     [text appendString:@"No post text, names, messages or links are included.\n\n"];
     [text appendFormat:@"Safe mode: %@\n\n== Settings ==\n", gSafeMode ? @"ON (feed, Meta AI and link changes are off)" : @"off"];
-    for (NSString *key in @[ FBXSettingHideAds, FBXSettingHideSuggestions, FBXSettingHideMetaAI,
+    for (NSString *key in @[ FBXSettingHideAds, FBXSettingHideSuggestions, FBXSettingPrivateStories, FBXSettingHideMetaAI,
                              FBXSettingHideMessengerNotifications, FBXSettingOpenLinks ]) {
         [text appendFormat:@"%@: %@\n", key, FLSettingBool(key, YES) ? @"on" : @"off"];
     }
     [text appendFormat:@"\n== Sideload fix (app) ==\n%@", FLSideloadReport()];
     [text appendFormat:@"\n== Feed ==\n%@", FBXFeedReport()];
+    [text appendFormat:@"\n== Reels and videos ==\n%@", FBXReelsReport()];
+    [text appendFormat:@"\n== Stories ==\n%@", FBXStoriesReport()];
     [text appendFormat:@"\n== Meta AI ==\n%@", FBXMetaAIReport()];
     [text appendFormat:@"\n== Links ==\n%@", FBXLinksReport()];
     [text appendFormat:@"\n== Notifications (app) ==\n%@", FBXNotificationsReport()];
@@ -143,18 +145,21 @@ static UIViewController *FBXMakeSettings(void) {
             [alert addAction:[UIAlertAction actionWithTitle:@"OK" style:UIAlertActionStyleDefault handler:nil]];
             [controller presentViewController:alert animated:YES completion:nil];
         }]];
-        topFooter = @"Facebook crashed twice in a row while open, so Facebook X turned off its feed, Meta AI and link changes. "
+        topFooter = @"Facebook crashed twice in a row while open, so Facebook X turned off its feed, Reels, Meta AI and link changes. "
                     @"Please send the diagnostics report before turning them back on.\n\n"
                     @"Press and hold the Menu tab at the bottom right, or anywhere with two fingers, to open this screen.";
     }
     NSArray<FLSettingsSection *> *sections = @[
         [FLSettingsSection sectionWithTitle:nil footer:topFooter rows:top],
         [FLSettingsSection sectionWithTitle:@"Feed"
-                                     footer:@"Ads, and suggestions such as People You May Know, Pages You May Like, Groups You Should Join and promotions, are left out of the feed."
+                                     footer:@"Ads are left out of the feed and from between Reels and videos. Suggestions such as People You May Know, Pages You May Like, Groups You Should Join and promotions are left out of the feed."
                                        rows:@[
             [FLSettingsRow switchRow:@"Hide ads" key:FBXSettingHideAds fallback:YES],
             [FLSettingsRow switchRow:@"Hide suggestions and promotions" key:FBXSettingHideSuggestions fallback:YES],
         ]],
+        [FLSettingsSection sectionWithTitle:@"Stories"
+                                     footer:@"Watching someone's story doesn't tell Facebook you saw it, so you aren't added to their viewer list. Stories you've watched can show as new again after Facebook reloads them."
+                                       rows:@[ [FLSettingsRow switchRow:@"Watch stories privately" key:FBXSettingPrivateStories fallback:YES] ]],
         [FLSettingsSection sectionWithTitle:@"Meta AI"
                                      footer:@"Hides the floating Meta AI button, Meta AI in search, its pill and overlays on Reels and videos, and Meta AI cards in the feed."
                                        rows:@[ [FLSettingsRow switchRow:@"Hide Meta AI" key:FBXSettingHideMetaAI fallback:YES] ]],
@@ -184,6 +189,7 @@ static UIViewController *FBXMakeSettings(void) {
                 FLLog(@"diagnostics cleared");
             }],
         ]],
+        FLSupportSection(@"Facebook X"),
     ];
     return [[FLSettingsViewController alloc] initWithTitle:@"Facebook X" sections:sections];
 }
@@ -191,15 +197,21 @@ static UIViewController *FBXMakeSettings(void) {
 __attribute__((constructor)) static void FBXStart(void) {
     @autoreleasepool {
         FLLogSetName(@"app");
+        if (FLInAppExtension()) {
+            FLLog(@"Facebook X was loaded into an app extension; it only runs in the app, so it stays off there");
+            return;
+        }
         FLSideloadStart();
         gSafeMode = FBXCheckSafeMode();
         if (!gSafeMode) {
             FBXFeedStart();
+            FBXReelsStart();
             FBXMetaAIStart();
             FBXLinksStart();
         } else {
-            FLLog(@"safe mode is on: feed, Meta AI and link changes are off");
+            FLLog(@"safe mode is on: feed, Reels, Meta AI and link changes are off");
         }
+        FBXStoriesStart(); // a privacy switch, so it isn't paused by safe mode
         FBXNotificationsStart();
         FBXWatchSessions();
         FLInstallSettingsGesture(^UIViewController *{

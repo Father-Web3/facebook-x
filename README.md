@@ -2,7 +2,7 @@
 
 <h1 align="center">Facebook X</h1>
 
-<p align="center">A tweak for Facebook on iPhone. No ads, suggestions or Meta AI, links from Messenger X that open at the post, and a safe mode that turns its changes off if Facebook keeps crashing.</p>
+<p align="center">A tweak for Facebook on iPhone. No ads, suggestions or Meta AI, stories you can watch privately, links from Messenger X that open at the post, and a safe mode that turns its changes off if Facebook keeps crashing.</p>
 
 <p align="center">
   <a href="https://github.com/Father-Web3/facebook-x/releases/latest"><img src=".github/buttons/download.svg" height="44" alt="Download"></a>
@@ -10,23 +10,24 @@
   <a href="https://fatherlab.dev"><img src=".github/buttons/website.svg" height="44" alt="fatherlab.dev"></a>
 </p>
 
-<p align="center">Version 2.0.1 · for Facebook 588.1.0 · iOS 15.1 or later · free and open source (GPL-3.0) · made by <a href="https://fatherlab.dev">Father Lab</a></p>
+<p align="center">Version 2.0.2 · for Facebook 588.1.0 · iOS 15.1 or later · free and open source (GPL-3.0) · made by <a href="https://fatherlab.dev">Father Lab</a></p>
 
 ## What it does
 
 - **Stays signed in** after you sign Facebook yourself, with the same sideload fix as Messenger X.
-- **Just your feed.** Ads, and suggestions such as People You May Know, Pages You May Like, Groups You Should Join and promotions, take up no space.
+- **Just your feed.** Ads, and suggestions such as People You May Know, Pages You May Like, Groups You Should Join and promotions, take up no space. Ads are left out from between Reels and videos too.
+- **Watch stories privately.** Watching someone's story doesn't add you to their viewer list. Stories you've watched can show as new again after Facebook reloads them.
 - **No Meta AI.** No floating Meta AI button, no Meta AI in search, and no Meta AI pill or overlays on Reels and videos.
 - **Made for Messenger X.** Reels and posts opened from Messenger X open at the post instead of on Home. With the notification helper, messages Messenger X already shows are taken out of Facebook's notifications.
-- **Safe mode.** If Facebook crashes twice in a row while open, Facebook X turns off its feed, Meta AI and link changes until you switch them back on.
+- **Safe mode.** If Facebook crashes twice in a row while open, Facebook X turns off its feed, Reels, Meta AI and link changes until you switch them back on. Watching stories privately stays on.
 - **Settings and diagnostics.** Press and hold the Menu tab (your profile picture) at the bottom right, or anywhere with two fingers.
 
-Downloads, private stories, Reels speed, confirmations and Clean Links come back in the next versions.
+Downloads, Reels speed, confirmations and Clean Links come back in the next versions.
 
 ## Install with Feather
 
 1. Get your own copy of **Facebook 588.1.0** as a decrypted IPA. Facebook X is made for this exact version.
-2. Download **FacebookX-2.0.1.zip** from [Releases](https://github.com/Father-Web3/facebook-x/releases/latest) or [fatherlab.dev](https://fatherlab.dev/downloads/FacebookX-2.0.1.zip) and unzip it.
+2. Download **FacebookX-2.0.2.zip** from [Releases](https://github.com/Father-Web3/facebook-x/releases/latest) or [fatherlab.dev](https://fatherlab.dev/downloads/FacebookX-2.0.2.zip) and unzip it.
 3. In **Feather**, import the IPA, add **FacebookX.dylib** as a tweak, then sign and install.
 4. Open Facebook and **press and hold the Menu tab** (your profile picture) at the bottom right to open Facebook X settings.
 
@@ -64,10 +65,12 @@ command each to your IPA and copies every other file byte for byte.
 - Hooks go only through Apple's Objective-C runtime (`shared/FLHook`) and dyld's symbol tables (`shared/FLRebind`). No Substrate, fishhook or other third-party code is used.
 - **Sideload fix** (`shared/FLSideload`): Facebook's code asks for Meta's own keychain group (`T84QZS65DQ.platformFamily`) and app groups, which a re-signed app doesn't have. Keychain requests go to the app's default keychain group, because iOS only accepts a group the signature lists word for word, and a certificate entry like `TEAMID.*` is not one. Each of Meta's app groups becomes a folder of the same name inside the app group your certificate has, and Meta's app-group settings are stored there too.
 - **Feed:** Facebook's own feed component is kept and only its content is swapped for an empty one, because Facebook stops if the component is missing.
+- **Reels and videos:** Facebook's own no-ads check for Reels and video lists (`FBVideoHomeCSRDisableAdsVendValidator`) is switched on, so sponsored items are skipped and the next Reel takes their place.
+- **Stories:** the report that tells Facebook you watched a story (`FBSnacksUnifiedSeenStateMutator`) isn't sent. The grey ring on your phone works as usual.
 - **Meta AI:** Facebook's own checks for the floating button, search, pill and overlays are answered "no". Meta AI cards in the feed go with the feed cleanup.
 - **Notifications:** Messenger messages that Facebook also notifies you about are handed back silently and removed.
 - **Links:** `fb://facewebmodal/f?href=` links from Messenger X, and Meta's signed links, open at the post instead of on Home.
-- **Safe mode:** two crashes in a row while open turn off the feed, Meta AI and link changes.
+- **Safe mode:** two crashes in a row while open turn off the feed, Reels, Meta AI and link changes.
 
 ## Contact
 

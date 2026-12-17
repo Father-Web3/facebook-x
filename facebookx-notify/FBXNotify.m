@@ -216,6 +216,10 @@ static id FBXLabyrinthProcessor(id self, SEL _cmd, id mailbox, id userId, id use
 __attribute__((constructor)) static void FBXNotifyStart(void) {
     @autoreleasepool {
         FLLogSetName(@"notify");
+        if (!FLInAppExtension()) {
+            FLLog(@"notification helper was loaded into the app; it only works in the notification extension, so it stays off");
+            return;
+        }
         FLSideloadStart();
         BOOL service = FLHookMethod(@"FBNotificationService", @selector(didReceiveNotificationRequest:withContentHandler:),
                                     (IMP)FBXDidReceive, &FBXOrigDidReceive);
